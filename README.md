@@ -4,7 +4,7 @@ How much of an unfamiliar building can a mobile robot map with a 40 m travel bud
 
 ## Demo
 
-**[Download the interactive demo](https://github.com/Riyendo/RoverLab/raw/refs/heads/main/RoverLab.html)** and open the saved HTML file in a browser. Press **Run** to explore, or switch planners to compare routes.
+[Download the Python project](https://github.com/Riyendo/RoverLab/archive/refs/heads/main.zip) and extract it. The desktop demo runs locally with Python 3.10+ and Pygame Community Edition.
 
 ![RoverLab scans warehouse aisles and reaches 100% free-space coverage after 66.5 metres](demo.gif)
 
@@ -12,7 +12,14 @@ How much of an unfamiliar building can a mobile robot map with a 40 m travel bud
 
 ## Run from source
 
-Open **index.html** alongside **engine.js** in a modern browser. No installation or server required. The initial view is paused 9.5 m into a warehouse run. Press Reset for the first scan, then Step for one cell or Run for continuous motion. Turn off Reveal layout to see only what the robot knows.
+In the extracted folder, run
+
+```sh
+python -m pip install -r requirements.txt
+python roverlab.py
+```
+
+Click the first two buttons to cycle through layouts and planners. Either change restarts the mission. Export saves a timestamped JSON file in the current directory. The simulator starts paused 9.5 m into a warehouse run. Press Reset for the first scan, then Step for one cell or Run for continuous motion. Turn off Reveal layout to see only what the robot knows.
 
 ## Results
 
@@ -26,7 +33,7 @@ Each deterministic run starts at cell (6, 6). Coverage is the fraction of all tr
 
 All six runs observed 100% of free cells without a footprint collision. Gain improved early coverage by 3.31 to 8.03 percentage points. Nearest saved 7.75 m in the warehouse and 4.75 m in the office. The gain estimate ignores occlusion, so a large unknown region behind a wall can attract the robot even when the next scan reveals little.
 
-Run **node test.js** with Node.js 20+ to regenerate the CSV on stdout. Tests check adjacency, known free clearance before each move, actual footprint clearance, termination within a step budget, observed labels and coverage above 95%. Compare output with results.csv for exact regression checks.
+Run `python benchmark.py` to print the CSV and `python -m unittest` to run the tests. Both use only the Python standard library. Tests check adjacency, known free clearance before each move, actual footprint clearance, termination within a step budget, observed labels and coverage above 95%. Compare output with results.csv for exact regression checks.
 
 ## Method
 
@@ -39,4 +46,4 @@ The simulator uses perfect localization, static obstacles, ideal returns and an 
 
 ## Extend the experiment
 
-Add obstacle rectangles [x, y, width, height] in engine.js, keeping the start clear. Add a corresponding selector option and test case. Mission JSON uses row-major indices y × 72 + x from the upper left. Map codes are 0 unknown, 1 free and 2 occupied. Track includes the start and current pose. Route contains remaining steps.
+Add obstacle rectangles [x, y, width, height] in engine.py, keeping the start clear. Add a matching name in SCENES and update the tests and results.csv. Mission JSON uses row-major indices y × 72 + x from the upper left. Map codes are 0 unknown, 1 free and 2 occupied. Track includes the start and current pose. Route contains remaining steps.
