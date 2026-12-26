@@ -2,6 +2,16 @@
 
 How much of an unfamiliar building can a mobile robot map with a 40 m travel budget?
 
+## Demo
+
+**[Download the interactive demo](https://github.com/Riyendo/RoverLab/raw/refs/heads/main/RoverLab.html)** and open the saved HTML file in a browser. Press **Run** to explore, or switch planners to compare routes.
+
+![RoverLab scans warehouse aisles and reaches 100% free-space coverage after 66.5 metres](demo.gif)
+
+*Accelerated warehouse run with the information-gain planner. Mint shows the travelled path and amber marks the planned route.*
+
+## Run from source
+
 Open **index.html** alongside **engine.js** in a modern browser. No installation or server required. The initial view is paused 9.5 m into a warehouse run. Press Reset for the first scan, then Step for one cell or Run for continuous motion. Turn off Reveal layout to see only what the robot knows.
 
 ## Results
