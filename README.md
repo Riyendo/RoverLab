@@ -30,5 +30,3 @@ The simulator uses perfect localization, static obstacles, ideal returns and an 
 ## Extend the experiment
 
 Add obstacle rectangles [x, y, width, height] in engine.js, keeping the start clear. Add a corresponding selector option and test case. Mission JSON uses row-major indices y × 72 + x from the upper left. Map codes are 0 unknown, 1 free and 2 occupied. Track includes the start and current pose. Route contains remaining steps.
-
-Inspired by the map-based evaluation in [Monocular Free-Space Perception](https://github.com/BhaavinJain/Monocular-Free-Space-Perception). RoverLab explores a different question using simulated range sensing and closed-loop planning.
