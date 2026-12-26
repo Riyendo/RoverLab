@@ -1,0 +1,7 @@
+layout,policy,coverage_pct,distance_m,coverage_at_40m_pct
+Warehouse,Gain,100.00,66.5,83.08
+Warehouse,Nearest,100.00,58.75,79.77
+Office,Gain,100.00,93.5,75.12
+Office,Nearest,100.00,88.75,71.28
+Switchbacks,Gain,100.00,67.75,63.79
+Switchbacks,Nearest,100.00,75.25,55.76
